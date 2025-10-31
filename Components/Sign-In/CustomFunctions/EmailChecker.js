@@ -1,0 +1,11 @@
+export default function emailChecker(value){
+    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    return emailRegex.test(value);
+}
+export function postEmail(emailID,showLoading){
+    return new Promise((resolve,reject)=>{
+cancelLoading(false)
+ resolve(true)
+    })
+    
+}

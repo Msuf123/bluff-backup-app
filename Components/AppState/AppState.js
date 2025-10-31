@@ -1,0 +1,43 @@
+import { lightTheme, powerSavingTheme } from "@/Theme/theme";
+import { Platform } from "react-native";
+// import { atom, useAtom } from "jotai";
+const { atom } = require("jotai");
+export const authAtom = atom(false);
+export const backendUrlAtom = atom(
+  Platform.OS === "web" ? "http://localhost:3000" : "http://192.168.1.5:3000"
+);
+export const themeAtom = atom(lightTheme);
+export const webScoket = atom(null);
+export const playerGameArea = atom(null);
+export const playersGameTableInfo = atom(null);
+export const playerCardChooseOnGameTable = atom(false);
+export const playerCardsArrayThatHeSelected = atom([]);
+export const throwCardLabel = atom("");
+export const throwCardsButtonStatus = atom(false);
+export const scroeBoard = atom(false);
+export const scorePlayer = atom([]);
+export const authStateEmail = atom("");
+export const authStateOtp = atom("XXXX");
+export const atHome = atom(false);
+export const centerTablePostion = atom();
+export const userCardPostion = atom();
+export const displayAnimation = atom();
+export const toPostionOfCardAnimationThrow = atom();
+export const formPostionOfCardAnimaitonThrow = atom();
+export const prevUserCardPosition = atom(null);
+export const updateUserCardPosition = atom(null, (get, set, newValue) => {
+  const current = get(userCardPostion);
+  set(prevUserCardPosition, current); // Store current as previous
+  set(userCardPostion, newValue); // Update to new value
+});
+export const micState = atom(false);
+export const micStateGlobalPermission = atom(false);
+export const micLoading = atom(false);
+export const peerConnectionDbs = atom({});
+export const micMediaStream = atom();
+export const remoteAudio = atom();
+export const numberOfTimeGolobalPermissionClicked = atom(0);
+export const rtc = atom();
+export const iceConfig = atom({
+  iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
+});
